@@ -2,11 +2,18 @@
 <html lang="pt-BR">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Estratégia Inovadora</title>
+    
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
     <script>
       tailwind.config = {
         theme: {
@@ -35,19 +42,664 @@
         background-color: #050511;
         color: #ffffff;
       }
+      /* Hide scrollbar for cleaner look */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #050511; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333; 
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #F95C0D; 
+      }
     </style>
-  <script type="importmap">
+    
+    <!-- Import Map for React and Icons -->
+    <script type="importmap">
 {
   "imports": {
-    "react": "https://esm.sh/react@^19.2.3",
+    "react": "https://esm.sh/react@18.2.0",
+    "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.292.0",
     "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
-    "react/": "https://esm.sh/react@^19.2.3/",
-    "lucide-react": "https://esm.sh/lucide-react@^0.562.0"
+    "react/": "https://esm.sh/react@^19.2.3/"
   }
 }
 </script>
 </head>
   <body>
     <div id="root"></div>
+
+    <script type="text/babel" data-type="module">
+      import React, { useState, useEffect } from 'react';
+      import { createRoot } from 'react-dom/client';
+      import { 
+        ArrowRight, 
+        Menu, 
+        X, 
+        TrendingUp, 
+        TrendingDown, 
+        AlertTriangle, 
+        XCircle, 
+        CheckCircle, 
+        PieChart, 
+        Shield, 
+        Layers, 
+        Megaphone, 
+        Users, 
+        Quote, 
+        Star, 
+        ChevronLeft, 
+        ChevronRight 
+      } from 'lucide-react';
+
+      // --- COMPONENT: Button ---
+      const WHATSAPP_LINK = "https://wa.me/message/6DBQJ5GH657BD1";
+
+      const Button = ({ 
+        children, 
+        variant = 'primary', 
+        className = '', 
+        fullWidth = false 
+      }) => {
+        const baseStyles = "inline-flex items-center justify-center font-semibold transition-all duration-300 rounded-lg px-6 py-3 gap-2 group cursor-pointer decoration-none";
+        
+        const variants = {
+          primary: "bg-brand-orange hover:bg-brand-orangeHover text-white shadow-lg shadow-brand-orange/20",
+          outline: "border border-white/20 hover:border-brand-orange hover:text-brand-orange bg-transparent text-white"
+        };
+
+        return (
+          <a 
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`${baseStyles} ${variants[variant]} ${fullWidth ? 'w-full' : ''} ${className}`}
+          >
+            {children}
+            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+          </a>
+        );
+      };
+
+      // --- COMPONENT: Navbar ---
+      const Navbar = () => {
+        const [isOpen, setIsOpen] = useState(false);
+        const [scrolled, setScrolled] = useState(false);
+
+        useEffect(() => {
+          const handleScroll = () => {
+            setScrolled(window.scrollY > 20);
+          };
+          window.addEventListener('scroll', handleScroll);
+          return () => window.removeEventListener('scroll', handleScroll);
+        }, []);
+
+        const navLinks = [
+          { name: 'Início', href: '#inicio' },
+          { name: 'O Método', href: '#metodo' },
+          { name: 'Soluções', href: '#solucoes' },
+        ];
+
+        return (
+          <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'bg-brand-dark/90 backdrop-blur-md py-4 shadow-lg' : 'bg-transparent py-6'}`}>
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex justify-between items-center">
+                {/* Logo */}
+                <div className="flex items-center gap-2">
+                  <div className="bg-brand-orange p-1.5 rounded-lg">
+                    <TrendingUp className="text-white w-6 h-6" />
+                  </div>
+                  <span className="text-xl font-bold tracking-tight text-white">
+                    Estratégia <span className="text-brand-orange">Inovadora</span>
+                  </span>
+                </div>
+
+                {/* Desktop Navigation */}
+                <div className="hidden md:flex items-center gap-8">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      className="text-gray-300 hover:text-white transition-colors text-sm font-medium"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                </div>
+
+                {/* CTA Button */}
+                <div className="hidden md:block">
+                  <Button variant="outline" className="py-2 text-sm !px-4">
+                    Falar com consultor
+                  </Button>
+                </div>
+
+                {/* Mobile Menu Button */}
+                <div className="md:hidden">
+                  <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="text-white hover:text-brand-orange transition-colors"
+                  >
+                    {isOpen ? <X size={28} /> : <Menu size={28} />}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* Mobile Menu */}
+            {isOpen && (
+              <div className="md:hidden absolute top-full left-0 w-full bg-brand-dark border-t border-gray-800">
+                <div className="px-4 py-6 flex flex-col gap-4">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link.name}
+                      href={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className="text-gray-300 hover:text-brand-orange text-lg font-medium"
+                    >
+                      {link.name}
+                    </a>
+                  ))}
+                  <Button fullWidth>
+                    Falar com consultor
+                  </Button>
+                </div>
+              </div>
+            )}
+          </nav>
+        );
+      };
+
+      // --- COMPONENT: Hero ---
+      const Hero = () => {
+        return (
+          <section id="inicio" className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 px-4 overflow-hidden">
+            {/* Background radial gradient glow */}
+            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand-orange/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+
+            <div className="max-w-4xl mx-auto text-center">
+              {/* Pill Label */}
+              <div className="inline-block mb-8">
+                <div className="px-4 py-1.5 rounded-full border border-brand-orange/30 bg-brand-orange/10 backdrop-blur-sm">
+                  <span className="text-brand-orange text-xs font-bold tracking-wider uppercase flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-brand-orange animate-pulse"></span>
+                    Metodologia Validada
+                  </span>
+                </div>
+              </div>
+
+              {/* Headline */}
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white leading-tight mb-6">
+                Pare de tentar no escuro.<br />
+                <span className="text-brand-orange">Comece a crescer</span> com estratégia comprovada.
+              </h1>
+
+              {/* Subheadline */}
+              <p className="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                Se você é empresário e já cansou de testar ideias, gastar dinheiro à toa e não
+                ver resultado real, a <strong className="text-white">Estratégia Inovadora</strong> existe para mudar esse jogo.
+              </p>
+
+              {/* Quote Block */}
+              <div className="max-w-2xl mx-auto mb-12 border-l-4 border-brand-orange/40 pl-6 text-left md:text-center md:border-l-0">
+                  <p className="text-gray-500 italic text-sm md:text-base">
+                  "Horas de pesquisa, cursos, tentativas frustradas, anúncios que não convertem. O problema não é falta de esforço — é falta de estratégia."
+                  </p>
+              </div>
+
+              {/* CTA */}
+              <div className="flex flex-col items-center gap-4">
+                  <Button className="px-8 py-4 text-lg w-full md:w-auto uppercase tracking-wide">
+                  Quero crescer com método
+                  </Button>
+              </div>
+            </div>
+          </section>
+        );
+      };
+
+      // --- COMPONENT: Comparison ---
+      const ListItemNegative = ({ text }) => (
+        <li className="flex items-start gap-4 text-gray-400">
+          <XCircle className="w-6 h-6 text-red-900/80 shrink-0 mt-0.5" />
+          <span>{text}</span>
+        </li>
+      );
+
+      const ListItemPositive = ({ title, desc }) => (
+        <li className="flex items-start gap-4">
+          <CheckCircle className="w-6 h-6 text-brand-orange shrink-0 mt-1" />
+          <div>
+            <h4 className="font-bold text-white">{title}</h4>
+            <p className="text-blue-200/60 text-sm">{desc}</p>
+          </div>
+        </li>
+      );
+
+      const Comparison = () => {
+        return (
+          <section id="metodo" className="py-20 bg-brand-dark relative">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                  A diferença entre <span className="text-gray-600 line-through decoration-brand-orange/50 decoration-4">sobreviver</span> e <span className="text-brand-orange">liderar</span>.
+                </h2>
+                <p className="text-gray-400 text-lg">
+                  A maioria das empresas opera no caos. Nós trazemos a ordem.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+                {/* Negative Side - Left */}
+                <div className="bg-[#0A0A0A] border border-red-900/20 rounded-xl p-8 lg:p-12 relative overflow-hidden group">
+                  <AlertTriangle className="absolute top-10 right-10 w-48 h-48 text-red-900/5 rotate-12" />
+                  
+                  <div className="flex items-center gap-3 mb-8 relative z-10">
+                    <TrendingDown className="w-8 h-8 text-gray-500" />
+                    <h3 className="text-2xl font-bold text-gray-200">Sem Estratégia Inovadora</h3>
+                  </div>
+
+                  <ul className="space-y-6 relative z-10">
+                    <ListItemNegative text="Tentativa e erro constante, queimando caixa." />
+                    <ListItemNegative text="Dinheiro investido sem retorno previsível." />
+                    <ListItemNegative text="Falta de posicionamento e autoridade no mercado." />
+                    <ListItemNegative text="Vendas instáveis e crescimento travado." />
+                    <ListItemNegative text="Decisões baseadas puramente em 'achismo'." />
+                  </ul>
+                </div>
+
+                {/* Positive Side - Right */}
+                <div className="bg-[#0F172A] border border-blue-900/30 rounded-xl p-8 lg:p-12 relative overflow-hidden shadow-2xl shadow-blue-900/10">
+                   <TrendingUp className="absolute top-10 right-10 w-48 h-48 text-blue-500/5 -rotate-12" />
+
+                  <div className="flex items-center gap-3 mb-8 relative z-10">
+                    <TrendingUp className="w-8 h-8 text-brand-orange" />
+                    <h3 className="text-2xl font-bold text-white">Com Estratégia Inovadora</h3>
+                  </div>
+
+                  <ul className="space-y-6 relative z-10">
+                    <ListItemPositive 
+                      title="Crescimento estruturado" 
+                      desc="Escalabilidade com previsibilidade." 
+                    />
+                    <ListItemPositive 
+                      title="Estratégia comercial clara" 
+                      desc="Processos definidos que convertem." 
+                    />
+                    <ListItemPositive 
+                      title="Posicionamento forte" 
+                      desc="Sua marca como referência no setor." 
+                    />
+                    <ListItemPositive 
+                      title="Marketing & Vendas integrados" 
+                      desc="Uma máquina única de receita." 
+                    />
+                    <ListItemPositive 
+                      title="Inteligência de Dados" 
+                      desc="Decisões guiadas por método." 
+                    />
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+      };
+
+      // --- COMPONENT: Solutions ---
+      const Solutions = () => {
+        const solutions = [
+          {
+            icon: <PieChart className="w-8 h-8 text-blue-400" />,
+            title: "Estratégia Comercial",
+            desc: "Processos de vendas validados e otimização de conversão para aumentar a receita."
+          },
+          {
+            icon: <Shield className="w-8 h-8 text-blue-400" />,
+            title: "Posicionamento de Marca",
+            desc: "Construção de autoridade para que sua marca seja a escolha óbvia do mercado."
+          },
+          {
+            icon: <Layers className="w-8 h-8 text-blue-400" />,
+            title: "Marketing Estratégico",
+            desc: "Campanhas focadas em performance e ROI, não apenas em métricas de vaidade."
+          },
+          {
+            icon: <Megaphone className="w-8 h-8 text-blue-400" />,
+            title: "Presença Digital",
+            desc: "Gestão de tráfego pago e conteúdo alinhados com objetivos de negócio."
+          },
+          {
+            icon: <Users className="w-8 h-8 text-brand-orange" />,
+            title: "Assessoria Empresarial e Escala",
+            desc: "Acompanhamento próximo para garantir que a execução siga o planejamento, corrigindo rotas e acelerando resultados.",
+            highlight: true
+          },
+        ];
+
+        return (
+          <section id="solucoes" className="py-24 bg-black">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16 max-w-3xl mx-auto">
+                <p className="text-white text-lg font-medium mb-2">Tudo o que um negócio precisa</p>
+                <p className="text-white text-lg font-medium mb-6">para escalar de verdade.</p>
+                <p className="text-gray-400 leading-relaxed">
+                  A <strong className="text-white">Estratégia Inovadora</strong> atua como um braço estratégico do seu negócio. Unimos visão empresarial, marketing, vendas e posicionamento em um único modelo de execução, focado em crescimento real e sustentável.
+                </p>
+              </div>
+
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {solutions.map((item, index) => (
+                  <div 
+                    key={index} 
+                    className={`p-8 rounded-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#151f32] ${
+                      item.highlight ? 'md:col-span-2 lg:col-span-2 bg-[#161616]' : 'bg-[#0F131A]'
+                    }`}
+                  >
+                    <div className={`w-14 h-14 rounded-lg flex items-center justify-center mb-6 border ${
+                      item.highlight ? 'bg-brand-orange/10 border-brand-orange/20' : 'bg-blue-900/10 border-blue-900/20'
+                    }`}>
+                      {item.icon}
+                    </div>
+                    <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
+                    <p className="text-gray-400 text-sm leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        );
+      };
+
+      // --- COMPONENT: Testimonials (UPDATED) ---
+      const testimonialsData = [
+        {
+          text: "O nível de profissionalismo e clareza que eles trouxeram para o nosso comercial foi absurdo. Finalmente temos previsibilidade de caixa.",
+          author: "Fernanda Lima",
+          role: "Fundadora, FL Marketing",
+          stars: 5
+        },
+        {
+          text: "Confesso que o preço assusta no começo, é um investimento alto. Mas o retorno é garantido, a conta fecha rápido. Muito bom.",
+          author: "Carlos Mendes",
+          role: "Fundador, CM Logística",
+          stars: 4
+        },
+        {
+          text: "A metodologia transformou completamente nossa operação. Saímos da estagnação para o dobro do faturamento em 6 meses.",
+          author: "Ricardo Souza",
+          role: "CEO, TechSolutions",
+          stars: 5
+        },
+        {
+          text: "O valor inicial me deixou receosa, mas paguei pra ver. O ROI veio no 1º mês. Vale cada centavo, apesar do susto inicial com o preço.",
+          author: "Juliana Costa",
+          role: "Gestora de Vendas",
+          stars: 4
+        },
+        {
+          text: "Nunca vi uma consultoria tão prática. Sem enrolação, direto ao ponto que gera receita. Recomendo de olhos fechados.",
+          author: "Amanda Oliveira",
+          role: "Diretora Comercial",
+          stars: 5
+        }
+      ];
+
+      const Testimonials = () => {
+        const [currentIndex, setCurrentIndex] = useState(0);
+        const [touchStart, setTouchStart] = useState(null);
+        const [touchEnd, setTouchEnd] = useState(null);
+        const [isAnimating, setIsAnimating] = useState(false);
+
+        const nextTestimonial = () => {
+          if (isAnimating) return;
+          setIsAnimating(true);
+          setCurrentIndex((prev) => (prev + 1) % testimonialsData.length);
+          setTimeout(() => setIsAnimating(false), 300);
+        };
+
+        const prevTestimonial = () => {
+          if (isAnimating) return;
+          setIsAnimating(true);
+          setCurrentIndex((prev) => (prev - 1 + testimonialsData.length) % testimonialsData.length);
+          setTimeout(() => setIsAnimating(false), 300);
+        };
+
+        const goToIndex = (index) => {
+          if (isAnimating || index === currentIndex) return;
+          setIsAnimating(true);
+          setCurrentIndex(index);
+          setTimeout(() => setIsAnimating(false), 300);
+        };
+
+        // Swipe handlers
+        const minSwipeDistance = 50;
+
+        const onTouchStart = (e) => {
+          setTouchEnd(null);
+          setTouchStart(e.targetTouches[0].clientX);
+        };
+
+        const onTouchMove = (e) => {
+          setTouchEnd(e.targetTouches[0].clientX);
+        };
+
+        const onTouchEnd = () => {
+          if (!touchStart || !touchEnd) return;
+          const distance = touchStart - touchEnd;
+          const isLeftSwipe = distance > minSwipeDistance;
+          const isRightSwipe = distance < -minSwipeDistance;
+          
+          if (isLeftSwipe) {
+            nextTestimonial();
+          }
+          if (isRightSwipe) {
+            prevTestimonial();
+          }
+        };
+
+        const current = testimonialsData[currentIndex];
+
+        return (
+          <section className="py-24 bg-brand-dark overflow-hidden select-none">
+            <div className="max-w-5xl mx-auto px-4 text-center">
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">
+                Nós viemos para <span className="text-brand-orange">solucionar!</span>
+              </h2>
+              <p className="text-gray-400 mb-16 max-w-3xl mx-auto">
+                Já gerenciamos centenas de milhões em tráfego, atuamos em mais de 1.000 projetos e ajudamos empresas a sair do amadorismo para operar em nível profissional.
+              </p>
+
+              <div 
+                className="relative bg-[#0F1116] border border-gray-800 rounded-2xl p-8 md:p-16 max-w-4xl mx-auto transition-transform duration-300"
+                onTouchStart={onTouchStart}
+                onTouchMove={onTouchMove}
+                onTouchEnd={onTouchEnd}
+              >
+                
+                <button 
+                  onClick={prevTestimonial}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-gray-800/50 hover:bg-brand-orange hover:text-white text-gray-400 transition-colors z-20 cursor-pointer"
+                  aria-label="Anterior"
+                >
+                   <ChevronLeft size={28} />
+                </button>
+                
+                <button 
+                  onClick={nextTestimonial}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 hidden md:flex items-center justify-center w-12 h-12 rounded-full bg-gray-800/50 hover:bg-brand-orange hover:text-white text-gray-400 transition-colors z-20 cursor-pointer"
+                  aria-label="Próximo"
+                >
+                   <ChevronRight size={28} />
+                </button>
+
+                <div className={`flex flex-col items-center transition-opacity duration-300 ${isAnimating ? 'opacity-40' : 'opacity-100'}`}>
+                  {/* Huge Quote Icon */}
+                  <div className="absolute top-8 left-8 text-gray-800 opacity-50">
+                      <Quote size={64} className="fill-current rotate-180" />
+                  </div>
+
+                  <div className="flex gap-1 mb-6">
+                    {[1, 2, 3, 4, 5].map((s) => (
+                      <Star 
+                        key={s} 
+                        size={24} 
+                        className={`${s <= current.stars ? 'fill-yellow-400 text-yellow-400' : 'text-gray-700'}`} 
+                      />
+                    ))}
+                  </div>
+
+                  <blockquote className="text-lg md:text-2xl font-medium text-gray-200 italic mb-10 relative z-10 max-w-2xl min-h-[160px] md:min-h-[120px] flex items-center justify-center">
+                    "{current.text}"
+                  </blockquote>
+
+                  <div className="text-center">
+                    <p className="font-bold text-white text-lg">{current.author}</p>
+                    <p className="text-gray-500 text-sm">{current.role}</p>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Pagination Dots */}
+              <div className="flex justify-center gap-2 mt-8">
+                  {testimonialsData.map((_, index) => (
+                      <button
+                          key={index}
+                          onClick={() => goToIndex(index)}
+                          className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                              index === currentIndex ? 'w-8 bg-brand-orange' : 'w-2 bg-gray-700 hover:bg-gray-600'
+                          }`}
+                          aria-label={`Ir para avaliação ${index + 1}`}
+                      />
+                  ))}
+              </div>
+
+            </div>
+          </section>
+        );
+      };
+
+      // --- COMPONENT: FinalCTA ---
+      const FinalCTA = () => {
+        return (
+          <section className="py-24 bg-brand-dark px-4">
+            <div className="max-w-4xl mx-auto text-center">
+              
+              <Quote className="w-16 h-16 text-brand-orange mx-auto mb-8 fill-brand-orange opacity-80" />
+
+              <h2 className="text-4xl md:text-6xl font-bold mb-4">
+                Você não precisa tentar mais.
+              </h2>
+              <h2 className="text-4xl md:text-6xl font-bold text-blue-500 mb-12">
+                 Você precisa <span className="text-blue-500">executar certo</span>.
+              </h2>
+
+              <p className="text-gray-400 text-lg md:text-xl max-w-3xl mx-auto mb-16 leading-relaxed">
+                "Negócios que crescem não dependem de sorte, tendência ou promessa milagrosa. Crescem porque operam com método, clareza e estratégia. É isso que entregamos."
+              </p>
+
+              <div className="bg-gradient-to-b from-[#111827] to-[#0A0E17] border border-blue-900/30 rounded-2xl p-10 md:p-16 relative overflow-hidden">
+                   {/* Glow effect at top */}
+                   <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-brand-orange to-transparent opacity-50"></div>
+                   
+                   <div className="relative z-10">
+                       <h3 className="text-2xl md:text-3xl font-bold text-white mb-2">
+                           Está pronto para sair do amadorismo?
+                       </h3>
+                       <p className="text-gray-500 mb-8">
+                           Menos achismo. Mais resultado.
+                       </p>
+                       <Button className="w-full md:w-auto text-lg px-8 py-4">
+                           Falar com a Estratégia Inovadora
+                       </Button>
+                   </div>
+              </div>
+
+            </div>
+          </section>
+        );
+      };
+
+      // --- COMPONENT: Footer ---
+      const Footer = () => {
+        return (
+          <footer className="py-8 bg-black border-t border-gray-900">
+            <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+              <div className="flex items-center gap-2">
+                  <TrendingUp className="text-brand-orange w-5 h-5" />
+                  <span className="text-lg font-bold text-white">
+                    Estratégia <span className="text-brand-orange">Inovadora</span>
+                  </span>
+              </div>
+              <p className="text-gray-600 text-sm">
+                  © {new Date().getFullYear()} Estratégia Inovadora. Todos os direitos reservados.
+              </p>
+            </div>
+          </footer>
+        );
+      };
+
+      // --- COMPONENT: FloatingWhatsApp ---
+      const FloatingWhatsApp = () => {
+          const WHATSAPP_LINK = "https://wa.me/message/6DBQJ5GH657BD1";
+          
+        return (
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="fixed bottom-6 right-6 z-50 group"
+            aria-label="Falar no WhatsApp"
+          >
+            <div className="relative">
+              <span className="absolute top-0 right-0 w-3 h-3 bg-red-500 rounded-full border-2 border-brand-dark"></span>
+              <div className="bg-[#25D366] p-4 rounded-full shadow-lg shadow-green-900/20 transition-transform duration-300 hover:scale-110 flex items-center justify-center">
+                  {/* Simple SVG for WhatsApp */}
+                  <svg 
+                      viewBox="0 0 24 24" 
+                      width="32" 
+                      height="32" 
+                      stroke="currentColor" 
+                      strokeWidth="0" 
+                      fill="white" 
+                      className="w-8 h-8"
+                  >
+                      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                  </svg>
+              </div>
+            </div>
+          </a>
+        );
+      };
+
+      // --- MAIN APP ---
+      const App = () => {
+        return (
+          <div className="min-h-screen bg-brand-dark overflow-x-hidden font-sans text-white">
+            <Navbar />
+            <main>
+              <Hero />
+              <Comparison />
+              <Solutions />
+              <Testimonials />
+              <FinalCTA />
+            </main>
+            <Footer />
+            <FloatingWhatsApp />
+          </div>
+        );
+      };
+
+      const rootElement = document.getElementById('root');
+      if (rootElement) {
+        const root = createRoot(rootElement);
+        root.render(<App />);
+      }
+    </script>
   </body>
 </html>
