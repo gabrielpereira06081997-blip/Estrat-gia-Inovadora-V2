@@ -4,11 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Estratégia Inovadora</title>
+    <meta name="description" content="Saia do amadorismo e opere em nível profissional com a Estratégia Inovadora.">
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <!-- Babel for JSX -->
@@ -97,9 +100,10 @@
         ChevronRight 
       } from 'lucide-react';
 
-      // --- COMPONENT: Button ---
+      // --- CONSTANTS ---
       const WHATSAPP_LINK = "https://wa.me/message/6DBQJ5GH657BD1";
 
+      // --- COMPONENT: Button ---
       const Button = ({ 
         children, 
         variant = 'primary', 
@@ -416,7 +420,7 @@
         );
       };
 
-      // --- COMPONENT: Testimonials (UPDATED) ---
+      // --- COMPONENT: Testimonials (CONSOLIDATED & UPDATED) ---
       const testimonialsData = [
         {
           text: "O nível de profissionalismo e clareza que eles trouxeram para o nosso comercial foi absurdo. Finalmente temos previsibilidade de caixa.",
@@ -646,8 +650,6 @@
 
       // --- COMPONENT: FloatingWhatsApp ---
       const FloatingWhatsApp = () => {
-          const WHATSAPP_LINK = "https://wa.me/message/6DBQJ5GH657BD1";
-          
         return (
           <a
             href={WHATSAPP_LINK}
